@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>💖 Walentynkowa Ankieta 💖</title>
+
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    width: 340px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    color: #ff4d6d;
+}
+
+button {
+    margin: 12px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #adb5bd;
+    color: white;
+}
+
+.big {
+    font-size: 22px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* LATAJĄCE SERDUSZKA */
+.heart {
+    position: absolute;
+    color: rgba(255, 77, 109, 0.7);
+    animation: float 6s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="quiz">
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+</div>
+
+<script>
+const quiz = [
+    {
+        q: "Czy jesteś zadowolona z obecnego związku?",
+        a: ["Tak", "Nie"]
+    },
+    {
+        q: "Czy jesteś fanką Seleny Gomez?",
+        a: ["Tak", "Nie"]
+    },
+    {
+        q: "Czy kochasz swoje koty?",
+        a: ["Tak", "Nie"]
+    },
+    {
+        q: "Jakbyś miała nakarmić tylko jedną, byłaby nią:",
+        a: ["Minia", "Funia"]
+    },
+    {
+        q: "💖 Czy zostaniesz moją walentynką? 💖",
+        a: ["Oczywiście", "Miałam ci mówić że nie"],
+        final: true
+    }
+];
+
+let i = 0;
+
+function loadQuestion() {
+    const q = quiz[i];
+    const question = document.getElementById("question");
+    const answers = document.getElementById("answers");
+
+    question.className = q.final ? "big" : "";
+    question.innerHTML = q.q;
+
+    answers.innerHTML = "";
+
+    q.a.forEach(ans => {
+        const btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.className = ans === "Oczywiście" ? "yes big" : "no";
+
+        btn.onclick = () => {
+            i++;
+            if (i < quiz.length) {
+                document.getElementById("quiz").style.animation = "fadeIn 0.8s ease";
+                loadQuestion();
+            } else {
+                document.getElementById("quiz").innerHTML = `
+                    <h2>💘 Dziękuję 💘</h2>
+                    <p>Wiedziałem, że odpowiesz sercem ❤️</p>
+                `;
+            }
+        };
+        answers.appendChild(btn);
+    });
+}
+
+loadQuestion();
+
+/* SERDUSZKA W TLE */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 400);
+</script>
+
+</body>
+</html>
